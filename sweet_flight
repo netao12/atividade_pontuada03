@@ -1,0 +1,155 @@
+import os 
+lista_aviao = ["", "", "", ""] 
+lista_assento = [0, 0, 0, 0]
+
+
+lista_reservas = []
+
+
+class Reserva:
+    def __init__(self, numero_aviao, nome_passageiro):
+        self.numero_aviao = numero_aviao
+        self.nome_passageiro = nome_passageiro
+
+
+
+def limpar_tela():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+def registrar_avioes():
+    print("\n--- OPÇÃO 1: REGISTRAR AVIÕES ---")
+    
+    for i in range(4):
+        while True:
+            numero = input(f"Digite o número do avião para a posição {i+1}: ")
+            
+            
+            if numero in lista_aviao:
+                print("Erro: Esse avião já foi cadastrado! Tente outro.")
+            else:
+                lista_aviao[i] = numero
+                print("Avião cadastrado!")
+                break 
+
+def registrar_assentos():
+    print("\n--- OPÇÃO 2: REGISTRAR ASSENTOS ---")
+    
+    
+    if lista_aviao[0] == "":
+        print("Erro: Cadastre os aviões (Opção 1) primeiro!")
+        return 
+
+    for i in range(4):
+        aviao_atual = lista_aviao[i]
+        
+        while True:
+            try:
+                qtd = int(input(f"Quantos assentos para o avião {aviao_atual}? "))
+                if qtd >= 0:
+                    lista_assento[i] = qtd
+                    break
+                else:
+                    print("Erro: Digite um número positivo.")
+            except:
+                print("Erro: Digite apenas números inteiros.")
+
+def realizar_reserva():
+    print("\n--- OPÇÃO 3: NOVA RESERVA ---")
+    
+    
+    if len(lista_reservas) >= 10:
+        print("Limite de 10 reservas atingido!")
+        return
+
+    
+    if lista_aviao[0] == "":
+        print("Erro: Não há aviões cadastrados.")
+        return
+
+
+    aviao_escolhido = input("Qual o número do avião? ")
+
+    
+    if aviao_escolhido in lista_aviao:
+        indice = lista_aviao.index(aviao_escolhido)
+        
+        
+        if lista_assento[indice] > 0:
+            nome = input("Nome do passageiro: ")
+            
+            
+            nova_reserva = Reserva(aviao_escolhido, nome)
+            lista_reservas.append(nova_reserva)
+            
+            
+            lista_assento[indice] = lista_assento[indice] - 1
+            print("Reserva realizada com sucesso!")
+        else:
+            print("Erro: Não há assentos disponíveis neste avião!")
+    else:
+        print("Erro: Este avião não existe!")
+
+def consultar_aviao():
+    print("\n--- OPÇÃO 4: CONSULTAR POR AVIÃO ---")
+    aviao_busca = input("Digite o número do avião: ")
+
+    if aviao_busca not in lista_aviao:
+        print("Erro: Este avião não existe!")
+    else:
+        print(f"Listando reservas para o voo {aviao_busca}:")
+        encontrou = False
+        
+        
+        for reserva in lista_reservas:
+            if reserva.numero_aviao == aviao_busca:
+                print(f"- Passageiro: {reserva.nome_passageiro}")
+                encontrou = True
+        
+        if encontrou == False:
+            print("Nenhuma reserva encontrada para este avião.")
+
+def consultar_passageiro():
+    print("\n--- OPÇÃO 5: CONSULTAR POR PASSAGEIRO ---")
+    nome_busca = input("Digite o nome do passageiro: ")
+    
+    encontrou = False
+    for reserva in lista_reservas:
+        if reserva.nome_passageiro == nome_busca:
+            print(f"- Tem reserva no avião: {reserva.numero_aviao}")
+            encontrou = True
+            
+    if encontrou == False:
+        print("Nenhuma reserva encontrada para este passageiro.")
+
+while True:
+    print("\n" + "="*30)
+    print("   SISTEMA SWEET FLIGHT")
+    print("="*30)
+    print("1. Registrar Aviões")
+    print("2. Registrar Assentos")
+    print("3. Reservar Passagem")
+    print("4. Consultar por Avião")
+    print("5. Consultar por Passageiro")
+    print("6. Sair")
+    
+    opcao = input("Escolha uma opção: ")
+
+    if opcao == "1":
+        registrar_avioes()
+    elif opcao == "2":
+        registrar_assentos()
+    elif opcao == "3":
+        realizar_reserva()
+    elif opcao == "4":
+        consultar_aviao()
+    elif opcao == "5":
+        consultar_passageiro()
+    elif opcao == "6":
+        print("Encerrando programa...")
+        break
+    else:
+        print("Opção inválida!")
+    
+    
+    input("\nPressione ENTER para voltar ao menu...")
+    limpar_tela()
